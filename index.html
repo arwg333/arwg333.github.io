@@ -7,7 +7,7 @@
   <meta name="description" content="Andrew Wang’s experience and projects in LLM inference, computer architecture and hardware design.">
   <link rel="icon" href="data:,">
   <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=49">
+  <link rel="stylesheet" href="style.css?v=50">
 </head>
 <body>
   <main>
@@ -105,28 +105,16 @@
           <summary class="matrix"><h2>Projects</h2></summary>
           <div class="project-grid">
             <article class="software">
-              <h3>FlashAttention Kernels for Four Accelerator Architectures</h3>
-              <p>Partitions the KV cache across workers on AMD, Tenstorrent, Google TPU and AWS Trainium hardware. A performance model balances memory bandwidth against the cost of merging partial attention results.</p>
+              <h3><a href="writeup-attention.html" title="Read the write-up">Optimizing Attention Across Hardware <span>Architectures</span></a></h3>
+              <p>Implements LLM decoding on Google TPUs, AMD Strix Halo, and AWS Trainium to compare how each architecture affects performance and memory efficiency.</p>
             </article>
             <article class="software">
-              <h3>GPU Inference for Live and Historical Limit Order Books</h3>
-              <p>A persistent CUDA worker processes live events. A fused kernel batches historical windows using the same temporal CNN to predict midprice changes.</p>
+              <h3><a href="writeup-time-series.html" title="Read the write-up">Inference Trade-Offs for Time Series Foundation <span>Models</span></a></h3>
+              <p>A CUDA inference engine compares low-latency streaming with high-throughput batching for time series foundation models.</p>
             </article>
             <article class="software hardware">
-              <h3>Output-Stationary Strassen Matrix Accelerator</h3>
-              <p>Accumulates seven block products on chip before recombining them into four output tiles. A C++ model selects array dimensions and dataflow for each matrix shape.</p>
-            </article>
-            <article class="software hardware">
-              <h3>WebAssembly Processor for Parallel Graph Rewriting</h3>
-              <p>Compiles 32-bit integer operations into interaction nets. Up to four FPGA engines rewrite independent node pairs in banked block RAM.</p>
-            </article>
-            <article class="hardware">
-              <h3>Camera-to-UART QR Scanner in RTL</h3>
-              <p>Locates Version 1 QR codes in camera frames, samples the 21 × 21 grid and applies Reed–Solomon error correction before transmitting the payload over UART.</p>
-            </article>
-            <article class="hardware">
-              <h3>Real-Time Piano Transcription from Audio to MIDI</h3>
-              <p>An FPGA computes a rolling spectrogram and detects note onsets and sustained pitches. It streams MIDI events as the pianist plays.</p>
+              <h3><a href="writeup-strassen.html" title="Read the write-up">Recursive Strassen Matrix Multiplication <span>Accelerator</span></a></h3>
+              <p>Implements recursive Strassen matrix multiplication on an output-stationary architecture inspired by systolic arrays. Software models identify the array dimensions that minimize energy consumption for each input shape.</p>
             </article>
           </div>
         </details>
